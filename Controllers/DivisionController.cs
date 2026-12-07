@@ -147,7 +147,7 @@ namespace AnzanMegaArithmetics.Controllers
             int minDiv = (int)Math.Pow(10, digitosDividendo - 1);
             int maxDiv = (int)Math.Pow(10, digitosDividendo) - 1;
 
-            int minDvr = (int)Math.Pow(10, digitosDivisor - 1);
+            int minDvr = Math.Max(2, (int)Math.Pow(10, digitosDivisor - 1));
             int maxDvr = (int)Math.Pow(10, digitosDivisor) - 1;
 
             for (int i = 0; i < config.CantidadEjercicios; i++)
@@ -186,6 +186,21 @@ namespace AnzanMegaArithmetics.Controllers
                 // llegara a ser 0, forzamos el mínimo valor del rango.
                 if (dividendo == 0) dividendo = minDiv;
                 if (divisor == 0) divisor = minDvr;
+
+                // Evitar cociente 1 (dividendo igual al divisor)
+                if (dividendo == divisor)
+                {
+                    if (divisor * 2 <= maxDiv)
+                    {
+                        dividendo = divisor * 2;
+                    }
+                    else
+                    {
+                        int tope = Math.Min(maxDvr, maxDiv / 2);
+                        divisor = random.Next(minDvr, tope + 1);
+                        dividendo = divisor * (maxDiv / divisor);
+                    }
+                }
 
                 lista.Add(new RDivisionModel
                 {

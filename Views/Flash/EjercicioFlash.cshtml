@@ -47,7 +47,7 @@
 
     .color-a {
         color: @colorA_hex;
-        text-shadow: 0 0 30px rgba( @shadowA_rgb, 0.6), 0 0 60px rgba( @shadowA_rgb, 0.3);
+        text-shadow: 0 0 8px rgba( @shadowA_rgb, 0.25), 0 0 60px rgba( @shadowA_rgb, 0.3);
     }
 
     .color-b {
@@ -156,7 +156,7 @@
     }
 
     .numero-flash {
-        font-size: clamp(12rem, 23rem, 30rem);
+        font-size: clamp(18rem, 30rem, 36rem);
         font-weight: bold;
         outline: none;
         word-break: break-word;
@@ -380,6 +380,20 @@
             // Arrancamos
             avanzarSecuencia();
         }
+        window.addEventListener('keydown', function (e) {
+            // Bloquear F5
+            if (e.key === 'F5') {
+            e.preventDefault();
+            }
+            // Bloquear Ctrl + R
+            if (e.ctrlKey && e.key.toLowerCase() === 'r') {
+            e.preventDefault();
+            }
+            // Bloquear Ctrl + Shift + R
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'r') {
+            e.preventDefault();
+            }
+        });
 
         // --- EVENTOS DE INICIO ---
 

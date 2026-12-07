@@ -78,11 +78,11 @@
 
         <div class="ayuda-tabs-container">
             <div class="tabs">
-                <button class="tab-btn active" onclick="mostrarTab('soroban')">🧮 Soroban</button>
-                <button class="tab-btn" onclick="mostrarTab('teclado')">⌨️ Teclado</button>
+                <button class="tab-btn" onclick="mostrarTab('soroban')">🧮 Soroban</button>
+                <button class="tab-btn active" onclick="mostrarTab('teclado')">⌨️ Teclado</button>
             </div>
 
-            <div class="tab-content active" id="tab-soroban">
+            <div class="tab-content" id="tab-soroban">
                 <div class="soroban-frame">
                     <div class="barra-horizontal"></div>
                     <div class="soroban-container" id="sorobanSR">
@@ -101,7 +101,7 @@
                 </div>
             </div>
 
-            <div class="tab-content" id="tab-teclado">
+            <div class="tab-content active" id="tab-teclado">
                 <div class="teclado-numerico">
                     <div class="fila">
                         <button type="button" class="tecla">7</button>
@@ -223,21 +223,21 @@
     }
 
     .multiplicacion {
-        font-size: 4rem;
+        font-size: 6rem;
         margin: 0 auto;
         text-align: end;
-        letter-spacing: 0.5rem;
+        letter-spacing: 0.25rem;
     }
 
     .input-respuesta {
-        width: 100%;
+        width: 90%;
         padding: 0.6rem 0;
         font-size: 3.85rem;
         border-radius: 10px;
         border: none;
-        text-align: end;
-        background-color: #ffffff;
+        text-align: center;
         color: #000000;
+        background-color: #ffffff;
         box-shadow: 0 0 10px rgba(76, 76, 255, 0.2);
         caret-color: transparent;
         letter-spacing: 0.5rem;
@@ -806,7 +806,7 @@
             tiempoInicio = Date.now();
 
             // Restaurar pestaña guardada o defecto
-            const guardado = sessionStorage.getItem("tabSeleccionadoMultFinal") || "soroban";
+            const guardado = sessionStorage.getItem("tabSeleccionadoMultFinal") || "teclado";
             mostrarTab(guardado);
 
             enfocarInput();

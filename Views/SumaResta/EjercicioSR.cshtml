@@ -380,7 +380,7 @@
     }
 
     .Numeros{
-        font-size: 4.4rem;
+        font-size: 5.9rem;
         text-align: end;
         line-height: 0.95;
     }
@@ -1046,7 +1046,7 @@
             </div>
             <hr class="linea"/>
             <form method="post" asp-action="ResultadoSR" id="formRespuesta" class="Forms">
-                <input type="tel" inputmode="numeric" pattern="[0-9]*" name="respuesta" autocomplete="off" class="Resultados" />
+                <input type="tel" inputmode="numeric" pattern="[0-9]*" name="respuesta" autocomplete="off" class="Resultados" maxlength="12"/>
                 <input type="hidden" id="respondido" name="respondido" value="true" />
                 <br />
                 <button type="submit" class="btn-enviar-respuesta">Enviar respuesta</button>
@@ -1207,6 +1207,16 @@
         const form = document.getElementById("formRespuesta");
         const inputRespuesta = form.querySelector("input[name='respuesta']");
         const respondidoField = document.getElementById("respondido");
+        // Solo permitir números en el campo de respuesta
+        inputRespuesta.addEventListener("beforeinput", function (e) {
+            if (e.data && /\D/.test(e.data)) {
+                e.preventDefault();
+            }
+        });
+        inputRespuesta.addEventListener("input", function () {
+            const limpio = this.value.replace(/\D/g, "");
+            if (this.value !== limpio) this.value = limpio;
+        });
 
         form.addEventListener("submit", function (e) {
             if (!inputRespuesta.value.trim()) {

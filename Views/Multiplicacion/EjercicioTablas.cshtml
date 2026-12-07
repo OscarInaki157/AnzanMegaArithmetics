@@ -718,11 +718,11 @@
 
         <div class="ayuda-tabs-container">
             <div class="tabs">
-                <button class="tab-btn active" onclick="mostrarTab('soroban')">🧮 Soroban</button>
-                <button class="tab-btn" onclick="mostrarTab('teclado')">⌨️ Teclado</button>
+                <button class="tab-btn" onclick="mostrarTab('soroban')">🧮 Soroban</button>
+                <button class="tab-btn active" onclick="mostrarTab('teclado')">⌨️ Teclado</button>
             </div>
 
-            <div class="tab-content active" id="tab-soroban">
+            <div class="tab-content" id="tab-soroban">
                 <div class="soroban-frame">
                     <div class="barra-horizontal"></div>
                     <div class="soroban-container" id="sorobanSR">
@@ -741,7 +741,7 @@
                 </div>
             </div>
 
-            <div class="tab-content" id="tab-teclado">
+            <div class="tab-content active" id="tab-teclado">
                 <div class="teclado-numerico">
                     <div class="fila">
                         <button type="button" class="tecla">7</button>
@@ -862,7 +862,7 @@
 
         // --- INICIALIZACIÓN ---
         window.addEventListener('load', function() {
-            const tabGuardado = sessionStorage.getItem("tabSeleccionadoMulti") || "soroban";
+            const tabGuardado = sessionStorage.getItem("tabSeleccionadoMulti") || "teclado";
             mostrarTab(tabGuardado);
 
             // Lógica del contador (si existe velocidad)

@@ -46,6 +46,7 @@ namespace AnzanMegaArithmetics.Controllers
         public IActionResult FormularioFlash()
         {
             var userId = HttpContext.Session.GetInt32("Id_Usuario");
+            HttpContext.Session.SetString("SecuenciaFinalizada", "false");
 
             if (userId == null || userId == 0) 
             {
@@ -164,6 +165,7 @@ namespace AnzanMegaArithmetics.Controllers
         [HttpPost]
         public IActionResult Concentracion(ConfFlashModel config)
         {
+            HttpContext.Session.SetString("SecuenciaFinalizada", "false");
             config.CantidadEjercicios = Math.Max(1, config.CantidadEjercicios);
             config.TiempoMeditacion = Math.Max(0, config.TiempoMeditacion);
 
@@ -358,6 +360,10 @@ namespace AnzanMegaArithmetics.Controllers
         [HttpGet]
         public IActionResult EjercicioFlash()
         {
+            if (HttpContext.Session.GetString("SecuenciaFinalizada") == "true"){
+                return RedirectToAction("RespuestaFlash");
+            }
+            HttpContext.Session.SetString("SecuenciaFinalizada", "true");
             var numerosJson = HttpContext.Session.GetString("SecuenciaNumeros");
             var numeros = string.IsNullOrEmpty(numerosJson)
                 ? new List<int>()
@@ -422,6 +428,8 @@ namespace AnzanMegaArithmetics.Controllers
         [HttpGet]
         public IActionResult RespuestaFlash()
         {
+            // Marcar la secuencia como finalizada
+            HttpContext.Session.SetString("SecuenciaFinalizada", "true");
             TempData.Keep();
             return View();
         }

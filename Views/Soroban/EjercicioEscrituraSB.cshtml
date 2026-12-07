@@ -72,6 +72,9 @@
 </div>
 
 <style>
+    :root {
+        --s: 1;
+    }
 
     body {
         background-color: var(--color-bg);
@@ -199,6 +202,7 @@
         margin: 0 auto;
         text-align: center;
         padding: 1rem;
+        overflow-x: auto;  
     }
 
     .form-respuesta-barra {
@@ -253,14 +257,14 @@
 
     .soroban-frame {
         background-color: #1b1e3c;
-        padding: 0 1rem;
+        padding: 0 calc(1rem * var(--s));
         margin: 1rem auto;
         width: fit-content;
         max-width: 100%;
         border-radius: 20px;
         box-shadow: 0 0 1rem rgba(76, 76, 255, 0.2);
         position: relative;
-        border: 0.9rem solid #888888;
+        border: calc(0.9rem * var(--s)) solid #888888;
     }
 
     .barra-horizontal {
@@ -275,7 +279,7 @@
 
     .soroban-container {
         display: flex;
-        gap: 1rem;
+        gap: calc(1rem * var(--s));
         justify-content: center;
         align-items: flex-start;
         position: relative;
@@ -283,8 +287,8 @@
 
     .soroban-column {
         position: relative;
-        width: 3rem;
-        height: 16rem;
+        width: calc(3rem * var(--s));
+        height: calc(16rem * var(--s));
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
@@ -295,8 +299,8 @@
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
-        width: 2.8rem;
-        height: 1.95rem;
+        width: calc(2.8rem * var(--s));
+        height: calc(1.95rem * var(--s));
         clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
         background: linear-gradient(145deg, #5a5a9c, #3d3f6f);
         box-shadow: 1px 1px 4px #20244a, -1px -1px 4px #2d3160;
@@ -441,11 +445,22 @@
         .progreso-texto {
             font-size: 0.8rem;
         }
-
-        .bead {
-            width: 2rem;
-            height: 1.96rem;
-        }
+    }
+    /* Tablet chica 8-9" (≈ 768-833px) */
+    @@media (min-width: 768px) and (max-width: 833px) {
+        :root { --s: 0.8; }
+    }
+    /* Tablet 10-11" (≈ 834-1112px) */
+    @@media (min-width: 834px) and (max-width: 1112px) {
+        :root { --s: 1; }
+    }
+    /* Tablet grande 12-14" y laptops chicas (≈ 1113-1400px) */
+    @@media (min-width: 1113px) and (max-width: 1400px) {
+        :root { --s: 1.2; }
+    }
+    /* Pantallas muy grandes */
+    @@media (min-width: 1401px) {
+        :root { --s: 1.35; }
     }
 </style>
 
@@ -570,5 +585,21 @@
         window.addEventListener("load", function () {
             respuestaInput?.focus({ preventScroll: true });
         });
+        // Ajuste automático del soroban
+        function ajustarSoroban() {
+            const frame = document.querySelector(".soroban-frame");
+            const wrapper = document.querySelector(".ejercicio-wrapper");
+            if (!frame || !wrapper) return;
+
+            document.documentElement.style.removeProperty("--s");
+            const base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--s")) || 1;
+            const disponible = wrapper.clientWidth - 32;
+            const necesario = frame.scrollWidth;
+            if (necesario > disponible) {
+                document.documentElement.style.setProperty("--s", (base * disponible / necesario).toFixed(3));
+            }
+        }
+        window.addEventListener("load", ajustarSoroban);
+        window.addEventListener("resize", ajustarSoroban);
     </script>
 }

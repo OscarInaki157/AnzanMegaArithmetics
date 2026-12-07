@@ -135,12 +135,17 @@ namespace AnzanMegaArithmetics.Controllers
 
             var random = new Random();
             int longitudMultiplicando = int.Parse(tipo);
-            int multiplicando = GenerarNumeroAleatorioT(longitudMultiplicando, random);
+            int multiplicando;
+            do
+            {
+                multiplicando = GenerarNumeroAleatorioT(longitudMultiplicando, random);
+            } while (multiplicando == 1);
 
             // Filtrar multiplicadores válidos
             var digitosPermitidos = digitosStr.Split(',').Select(d => d.Trim()).Where(d => d.Length == 1).ToArray();
             var posiblesMultiplicadores = Enumerable.Range(1, 9)
                 .Where(m =>
+                    m != 1 &&
                     digitosPermitidos.Contains(m.ToString()) &&
                     (parImpar == "ambos" ||
                      (parImpar == "par" && m % 2 == 0) ||
@@ -602,7 +607,7 @@ namespace AnzanMegaArithmetics.Controllers
         {
             var digitos = digitosPermitidos.Split(',').Select(int.Parse).ToList();
             int d = digitos[rng.Next(digitos.Count)];
-            int min = (int)Math.Pow(10, d - 1);
+            int min = Math.Max(2, (int)Math.Pow(10, d - 1));
             int max = (int)Math.Pow(10, d) - 1;
             return rng.Next(min, max + 1);
         }

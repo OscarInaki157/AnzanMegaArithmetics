@@ -127,14 +127,16 @@
         width: 100%;
         max-width: 1200px;
         margin: 0 auto;
-        align-items: center;
+        align-items: stretch;
         justify-content: center;
+        gap: 1.5rem;
     }
 
     .seccion-soroban {
         width: 60%;
         display: flex;
         justify-content: center;
+        align-items: stretch; 
     }
 
     .seccion-teclado {
@@ -246,7 +248,8 @@
     .soroban-frame {
         background-color: #1b1e3c;
         padding: 0 1rem;
-        margin: 1rem auto;
+        margin: 0 auto;
+        display: flex;
         width: fit-content;
         max-width: 100%;
         border-radius: 20px;
@@ -258,8 +261,8 @@
 
     .soroban-column {
         position: relative;
-        width: 3rem;
-        height: 16rem;
+        width: 4.2rem;
+        min-height: 16rem;
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
@@ -269,7 +272,7 @@
         display: flex;
         gap: 1rem;
         justify-content: center;
-        align-items: flex-start;
+        align-items: stretch;
         position: relative;
     }
 
@@ -278,8 +281,8 @@
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
-        width: 2.8rem;
-        height: 1.95rem;
+        width: 3.9rem;
+        height: 12%;
         clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
         background: linear-gradient(145deg, #5a5a9c, #3d3f6f);
         box-shadow: 1px 1px 4px #20244a, -1px -1px 4px #2d3160;
@@ -545,6 +548,15 @@
         .ejercicio-wrapper {
             margin-top: 8vh;
         }
+        .contenedor-principal { 
+            gap: 1rem; 
+        }
+        .soroban-column { 
+            width: 2.6rem; 
+        }
+        .bead { 
+            width: 2.4rem; 
+        }
     }
 
 
@@ -599,8 +611,13 @@
         .seccion-soroban, .seccion-teclado {
             width: 100%;
         }
+        .contenedor-principal {
+            gap: 1.25rem;
+        }
 
-
+        .soroban-column {
+            min-height: 13rem;  
+        }
     }
 
 </style>
