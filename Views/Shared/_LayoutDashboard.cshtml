@@ -739,6 +739,7 @@
             width: 100%;
             flex-direction: row;
             justify-content: space-evenly;
+            overflow: hidden;
         }
 
         /* ===== ANIMACIONES DE EXPERIENCIA (✨) ===== */
@@ -753,6 +754,9 @@
             justify-content: center;
             align-items: center;
             transition: all 0.3s ease; /* Transición base para la magia */
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
         }
 
             .R1 .txt {
@@ -818,15 +822,12 @@
         }
         */
         /* Evita que el brillo y el crecimiento se recorten */
-        .R1,
         .R1 .txt,
         .R1 .txt strong,
         .R1 .star-icon,
         #xp-counter,
-        .R2,
         .R2 .txt,
         .R2 .medal-icon,  
-        .R3,
         .R3 .txt,
         .R3 .fire-icon,
         #racha-counter {
@@ -885,7 +886,7 @@
 
         {
             background-color: #4c4cff;
-            box-shadow: none;
+            box-shadow: inset 0 0 0 rgba(255, 215, 0, 0);
         }
 
         30% {
@@ -895,7 +896,7 @@
 
         100% {
             background-color: #4c4cff;
-            box-shadow: none;
+            box-shadow: inset 0 0 0 rgba(255, 215, 0, 0);
         }
 
         }
@@ -957,6 +958,9 @@
             align-items: center;
             display: flex;
             background-color: #798478;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
         }
 
         .R2.bronze {
@@ -1110,6 +1114,9 @@
             align-items: center;
             display: flex;
             transition: all 0.3s ease; /* Transición suave para el estado base */
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
         }
 
             .R3 .txt {
@@ -1142,7 +1149,7 @@
 
         {
             background-color: #A40E4C;
-            box-shadow: none;
+            box-shadow: inset 0 0 0 rgba(255, 51, 102, 0);
         }
 
         50% {
@@ -1152,7 +1159,7 @@
 
         100% {
             background-color: #A40E4C;
-            box-shadow: none;
+            box-shadow: inset 0 0 0 rgba(255, 51, 102, 0);
         }
 
         }
@@ -1186,11 +1193,79 @@
                 animation: float-fire 2.5s ease-in-out infinite, glow-fire 2s ease-in-out infinite alternate;
             }
             */
-        .R3,
         .R3 .txt,
         .R3 .txt strong,
         .R3 .fire-icon {
             overflow: visible;
+        }
+        /* ===== DESTELLO QUE BARRE LA TARJETA ===== */
+        .rango-gold .R1::after,   .rango-gold .R3::after,
+        .rango-diamond .R1::after, .rango-diamond .R3::after,
+        .rango-heroic .R1::after,  .rango-heroic .R3::after,
+        .rango-dark-matter .R1::after, .rango-dark-matter .R3::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -60%;
+            width: 35%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+            transform: skewX(-20deg);
+            pointer-events: none;
+            animation: card-shine 6s ease-in-out infinite;
+        }
+        .rango-gold .R3::after, .rango-diamond .R3::after,
+        .rango-heroic .R3::after, .rango-dark-matter .R3::after { animation-delay: 0s; }
+        .rango-gold .R1::after, .rango-diamond .R1::after,
+        .rango-heroic .R1::after, .rango-dark-matter .R1::after { animation-delay: 4s; }
+
+        .R2::after {
+            --shine-color: 255, 255, 255;
+            --shine-alpha: .3;
+            --shine-width: 35%;
+            --shine-speed: 6s;
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -60%;
+            width: var(--shine-width);
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(var(--shine-color), var(--shine-alpha)), transparent);
+            transform: skewX(-20deg);
+            pointer-events: none;
+            animation: card-shine var(--shine-speed) ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        /* Un estilo por rango */
+        /* Un estilo por rango (mismo ritmo para todos: 6s) */
+        .R2.bronze::after      { --shine-color: 255, 220, 170; --shine-alpha: .25; }
+        .R2.silver::after      { --shine-color: 255, 255, 255; --shine-alpha: .45; }
+        .R2.gold::after        { --shine-color: 255, 255, 255; --shine-alpha: .55; }
+        .R2.diamond::after     { --shine-color: 230, 250, 255; --shine-alpha: .6;  }
+        .R2.heroic::after      { --shine-color: 255, 210, 150; --shine-alpha: .45; }
+        .R2.dark-matter::after { --shine-color: 0, 255, 234;   --shine-alpha: .35; }
+
+        .R2.diamond::after,
+        .R2.heroic::after,
+        .R2.dark-matter::after { 
+            --shine-width: 45%; 
+        }
+
+        /* Que el texto quede por encima del destello */
+        .R1 .txt,
+        .R2 .txt,
+        .R3 .txt {
+            position: relative;
+            z-index: 2;
+        }
+
+        @@keyframes card-shine {
+            0%        { left: -60%; }
+            35%, 100% { left: 130%; }
+        }
+        .R1, .R2, .R3 {
+            animation-name: none; /* solo si no quieres chocar con otras animaciones de la caja */
         }
 
         /* ===== LLAMA VIVA ===== */
