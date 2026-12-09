@@ -64,14 +64,16 @@
         }
 
         <div class="form-respuesta-barra">
-            <button type="submit">Enviar respuesta</button>
+            <button type="submit">Enviar<span class="salto-tablet"><br></span> respuesta</button>
         </div>
 
     </form>
 </div>
 
 <style>
-
+    .salto-tablet {
+        display: none;
+    }
     .numero-objetivo h2 {
         font-size: 6rem;
         color: #ffffff;
@@ -313,43 +315,41 @@
    
 
     @@media (min-width: 768px) and (max-width: 1024px) {
+        .salto-tablet {
+            display: inline;
+        }
 
         .ejercicio-wrapper {
             margin-top: 2rem;
         }
+
         .form-respuesta {
-            flex-direction: row;
-            align-items: center;
-            justify-content: center;
-            gap: 4rem;
-            margin-top: 0;
+            margin-bottom: 3rem;
         }
 
-        /* Quitamos el recuadro oscuro y dejamos solo el botón */
         .form-respuesta-barra {
-            width: auto;
-            flex-shrink: 0;
-            margin: 0 0 0 2rem;
+            position: relative;
+            width: 100%;
+            justify-content: flex-end;
+            margin-top: -11rem;
             padding: 0;
             background: transparent;
             box-shadow: none;
-            border-radius: 0;
         }
 
         .form-respuesta-barra button {
-            padding: 1.4rem 2rem;
-            font-size: 1.3rem;
+            padding: 1rem 0.5rem;
+            min-height: 127px;
+            width: 105px;
+            font-size: 1rem;
             font-weight: 700;
             border-radius: 16px;
-            background-color: #28a745;                 /* verde: acción principal */
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-            white-space: nowrap;
+            white-space: normal;
+            background-color: #28a745;
+            margin-top: -2rem;
         }
-
-        .form-respuesta-barra button:hover,
-        .form-respuesta-barra button:active {
-            background-color: #218838;
-            transform: translateY(-2px);
+        .form-respuesta-barra button:hover{
+            background-color: #2ecc71;
         }
         
     }
