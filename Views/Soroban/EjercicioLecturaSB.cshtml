@@ -127,21 +127,21 @@
         width: 100%;
         max-width: 1200px;
         margin: 0 auto;
-        align-items: stretch;
+        align-items: center;
         justify-content: center;
-        gap: 1.5rem;
     }
 
     .seccion-soroban {
         width: 60%;
         display: flex;
-        justify-content: center;
-        align-items: stretch; 
+        justify-content: center; 
     }
 
     .seccion-teclado {
         width: 40%;
         display: flex;
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
     }
 
@@ -151,17 +151,18 @@
         flex-direction: column;
         align-items: center;
         gap: 1.5rem;
-        background-color: #1b1e3c;
+        background-color: var(--bg-color);
         padding: 2rem;
         border-radius: 25px;
         box-shadow: 0 0 20px rgba(0,0,0,0.3);
         width: 100%;
-        max-width: 320px;
+        max-width: 350px;
+        position: relative;
     }
 
     .input-respuesta-finger {
-        padding: 0.8rem;
-        font-size: 2.5rem;
+        padding: 0.8rem 1rem;
+        font-size: 3rem;
         border-radius: 12px;
         border: 2px solid #4c4cff;
         width: 100%;
@@ -169,43 +170,65 @@
         background-color: #292c4f;
         color: white;
         caret-color: transparent;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+    /* Evita que el celular ponga gris el input en readonly */
+    .input-respuesta-finger[readonly] {
+        background-color: #292c4f !important;
+        color: white !important;
+        opacity: 1 !important;
+        -webkit-text-fill-color: white !important;
     }
 
     .teclado-numerico {
         display: flex;
         flex-direction: column;
-        gap: 0.8rem;
+        gap: 1rem;
         width: 100%;
     }
 
     .fila {
         display: flex;
         gap: 0.8rem;
+        justify-content: center;
     }
 
     .tecla {
         flex: 1;
-        font-size: 1.5rem;
-        padding: 1.2rem 0;
+        font-size: 1.8rem;
+        padding: 1rem 0;
         border-radius: 10px;
         border: none;
         background-color: #4c4cff;
         color: white;
         cursor: pointer;
-        transition: transform 0.1s;
+        transition: all 0.2s ease, transform 0.1s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
-        .tecla.presionada {
-            transform: scale(0.9);
+        .tecla:hover, .tecla.presionada {
+            transform: scale(1.05);
             background-color: #a6a6ff;
         }
 
         .tecla.borrar {
             background-color: #df312c;
+            font-size: 1.5rem;
         }
 
         .tecla.enter {
             background-color: #28a745;
+            font-size: 1.5rem;
+        }
+        .tecla.borrar:hover, .tecla.borrar.presionada {
+            background-color: #ff6666;
+        }
+
+        .tecla.enter:hover, .tecla.enter.presionada {
+            background-color: #2ecc71;
         }
     /* fin nuevos estilos */
 
@@ -244,25 +267,23 @@
         z-index: 5;
     }
 
-
     .soroban-frame {
         background-color: #1b1e3c;
-        padding: 0 1rem;
-        margin: 0 auto;
-        display: flex;
+        padding: 0 1rem; /**/
+        margin: 1rem auto;
         width: fit-content;
         max-width: 100%;
         border-radius: 20px;
         box-shadow: 0 0 1rem rgba(76, 76, 255, 0.2);
         position: relative;
-        border: 0.9rem solid #888888;
+        border: 0.9rem solid #888888; /**/
     }
 
 
     .soroban-column {
         position: relative;
-        width: 4.2rem;
-        min-height: 16rem;
+        width: 3rem;
+        height: 16rem;/**/
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
@@ -270,9 +291,9 @@
 
     .soroban-container {
         display: flex;
-        gap: 1rem;
+        gap: 1rem;/**/
         justify-content: center;
-        align-items: stretch;
+        align-items: flex-start;
         position: relative;
     }
 
@@ -281,8 +302,8 @@
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
-        width: 3.9rem;
-        height: 12%;
+        width: 2.8rem;/**/
+        height: 1.95rem;/**/
         clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
         background: linear-gradient(145deg, #5a5a9c, #3d3f6f);
         box-shadow: 1px 1px 4px #20244a, -1px -1px 4px #2d3160;
@@ -342,7 +363,7 @@
         bottom: 0;
         left: 50%;
         transform: translateX(-50%);
-        width: 0.25rem;
+        width: 0.25rem;/**/
         background-color: #888;
         z-index: 0;
     }
@@ -543,20 +564,26 @@
         }
     }
 
+    @@media (min-width: 1025px) {
+        .soroban-frame {
+            transform: scale(1.35);
+            transform-origin: center center;
+        }
+        .ejercicio-wrapper {
+            margin-top: 6vh;
+        }
+    }
+
     @@media (min-width: 768px) and (max-width: 1024px) {
 
         .ejercicio-wrapper {
             margin-top: 8vh;
         }
-        .contenedor-principal { 
-            gap: 1rem; 
+        .soroban-frame {
+            transform: scale(1.25);
+            transform-origin: center center;
         }
-        .soroban-column { 
-            width: 2.6rem; 
-        }
-        .bead { 
-            width: 2.4rem; 
-        }
+        
     }
 
 
@@ -611,13 +638,7 @@
         .seccion-soroban, .seccion-teclado {
             width: 100%;
         }
-        .contenedor-principal {
-            gap: 1.25rem;
-        }
-
-        .soroban-column {
-            min-height: 13rem;  
-        }
+        
     }
 
 </style>
