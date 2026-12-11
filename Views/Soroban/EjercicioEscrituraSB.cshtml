@@ -40,27 +40,28 @@
 
     <img src="/Content/Images/logosr.png" class="cerebro-marca izquierdo" />
     <img src="/Content/Images/logosr.png" class="cerebro-marca derecho" />
-
-    <div class="numero-objetivo">
-        <h2>@numeroObjetivo</h2>
-    </div>
-
-    <div class="soroban-frame">
-        <div class="barra-horizontal"></div>
-        <div class="soroban-container" id="soroban">
-            @for (int col = 0; col < columnas; col++)
-            {
-                <div class="soroban-column" data-col="@col">
-                    <div class="palito-vertical"></div>
-                    <div class="bead superior" data-superior="true" data-valor="5"></div>
-                    @for (int i = 0; i < 4; i++)
-                    {
-                        <div class="bead inferior bead-inferior-@i" data-superior="false" data-valor="1"></div>
-                    }
-                </div>
-            }
+    <div class="soroban-area">
+        <div class="numero-objetivo">
+            <h2>@numeroObjetivo</h2>
+        </div>
+        <div class="soroban-frame">
+            <div class="barra-horizontal"></div>
+            <div class="soroban-container" id="soroban">
+                @for (int col = 0; col < columnas; col++)
+                {
+                    <div class="soroban-column" data-col="@col">
+                        <div class="palito-vertical"></div>
+                        <div class="bead superior" data-superior="true" data-valor="5"></div>
+                        @for (int i = 0; i < 4; i++)
+                        {
+                            <div class="bead inferior bead-inferior-@i" data-superior="false" data-valor="1"></div>
+                        }
+                    </div>
+                }
+            </div>
         </div>
     </div>
+
 
     <form method="post" asp-action="ResultadoEscrituraSoroban" id="formulario" class="form-respuesta-barra">
         <input type="hidden" name="respuesta" id="respuesta" />
@@ -72,10 +73,6 @@
 </div>
 
 <style>
-    :root {
-        --s: 1;
-    }
-
     body {
         background-color: var(--color-bg);
         color: var(--color-tex);
@@ -201,8 +198,7 @@
     .ejercicio-wrapper {
         margin: 0 auto;
         text-align: center;
-        padding: 1rem;
-        overflow-x: auto;  
+        padding: 1rem; 
     }
 
     .form-respuesta-barra {
@@ -257,14 +253,14 @@
 
     .soroban-frame {
         background-color: #1b1e3c;
-        padding: 0 calc(1rem * var(--s));
+        padding: 0 1rem;
         margin: 1rem auto;
         width: fit-content;
         max-width: 100%;
         border-radius: 20px;
         box-shadow: 0 0 1rem rgba(76, 76, 255, 0.2);
         position: relative;
-        border: calc(0.9rem * var(--s)) solid #888888;
+        border: 0.9rem solid #888888;
     }
 
     .barra-horizontal {
@@ -279,7 +275,7 @@
 
     .soroban-container {
         display: flex;
-        gap: calc(1rem * var(--s));
+        gap: 1rem;
         justify-content: center;
         align-items: flex-start;
         position: relative;
@@ -287,8 +283,8 @@
 
     .soroban-column {
         position: relative;
-        width: calc(3rem * var(--s));
-        height: calc(16rem * var(--s));
+        width: 3rem;
+        height: 16rem;
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
@@ -299,8 +295,8 @@
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
-        width: calc(2.8rem * var(--s));
-        height: calc(1.95rem * var(--s));
+        width: 2.98rem;
+        height: 1.95rem;
         clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
         background: linear-gradient(145deg, #5a5a9c, #3d3f6f);
         box-shadow: 1px 1px 4px #20244a, -1px -1px 4px #2d3160;
@@ -446,22 +442,62 @@
             font-size: 0.8rem;
         }
     }
-    /* Tablet chica 8-9" (≈ 768-833px) */
-    @@media (min-width: 768px) and (max-width: 833px) {
-        :root { --s: 0.8; }
+    
+    @@media only screen and (min-width: 768px) and (max-width: 1024px) {
+
+    .soroban-area {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 0rem;
+        margin: 2rem auto;
     }
-    /* Tablet 10-11" (≈ 834-1112px) */
-    @@media (min-width: 834px) and (max-width: 1112px) {
-        :root { --s: 1; }
+
+    .numero-objetivo {
+        flex: 0 0 auto;
+        width: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        padding: 0;
     }
-    /* Tablet grande 12-14" y laptops chicas (≈ 1113-1400px) */
-    @@media (min-width: 1113px) and (max-width: 1400px) {
-        :root { --s: 1.2; }
+
+    .numero-objetivo h2 {
+        font-size: 13.8rem;
+        margin: 0;
     }
-    /* Pantallas muy grandes */
-    @@media (min-width: 1401px) {
-        :root { --s: 1.35; }
+
+    .soroban-frame {
+        flex: 0 1 auto;
+        margin: 0;
+        margin-left: 4.5rem;
+        transform: scale(1.20);
+        transform-origin: center;
     }
+
+    .form-respuesta-barra {
+        position: relative;
+        width: 100%;
+        margin: 2rem auto 0;
+        padding: 1rem;
+        border-radius: 15px;
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    .form-respuesta-barra button {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1.3rem;
+        background-color: #28a745;
+    }
+    .form-respuesta-barra button:hover{
+        background-color: #2ecc71;
+    }
+}
 </style>
 
 @section Scripts {
@@ -585,21 +621,5 @@
         window.addEventListener("load", function () {
             respuestaInput?.focus({ preventScroll: true });
         });
-        // Ajuste automático del soroban
-        function ajustarSoroban() {
-            const frame = document.querySelector(".soroban-frame");
-            const wrapper = document.querySelector(".ejercicio-wrapper");
-            if (!frame || !wrapper) return;
-
-            document.documentElement.style.removeProperty("--s");
-            const base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--s")) || 1;
-            const disponible = wrapper.clientWidth - 32;
-            const necesario = frame.scrollWidth;
-            if (necesario > disponible) {
-                document.documentElement.style.setProperty("--s", (base * disponible / necesario).toFixed(3));
-            }
-        }
-        window.addEventListener("load", ajustarSoroban);
-        window.addEventListener("resize", ajustarSoroban);
     </script>
 }

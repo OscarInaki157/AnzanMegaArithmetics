@@ -443,12 +443,30 @@
     <script>
         // Cambiado a formConfigSR para coincidir con el ID del HTML
         const form = document.getElementById("formConfigSR");
+        const campoVMaximo = document.getElementById("VMaximo");
+        function configurarLimiteTablet() {
+            const esTablet = window.matchMedia(
+                "(min-width: 768px) and (max-width: 1024px)"
+            ).matches;
+
+            // Cambiar el límite según la resolución
+            campoVMaximo.max = esTablet ? "9999" : "9999999999";
+
+            // Si el valor supera el nuevo límite, ajustarlo
+            if (parseInt(campoVMaximo.value) > parseInt(campoVMaximo.max)) {
+                campoVMaximo.value = campoVMaximo.max;
+            }
+        }
+        // Ejecutar al cargar la página
+        configurarLimiteTablet();
+        // Detectar cambios de resolución
+        window.addEventListener("resize", configurarLimiteTablet);
 
         form.addEventListener("submit", function (e) {
             const vMin = parseFloat(document.getElementById("VMinimo").value);
             const vMax = parseFloat(document.getElementById("VMaximo").value);
 
-            const maxPermitido = 9999999999;
+            const maxPermitido = parseInt(campoVMaximo.max);
 
             if (isNaN(vMin) || isNaN(vMax)) {
                 alert("Debes ingresar valores válidos para mínimo y máximo.");
