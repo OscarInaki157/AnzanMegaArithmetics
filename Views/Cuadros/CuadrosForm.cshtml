@@ -9,6 +9,7 @@
 <div id="contenedorConfiguracionFlash">
 
     <form method="post" action="/Cuadros/ConcentracionPractica" id="formConfigSR" class="formulario-flash">
+        @Html.AntiForgeryToken()
 
         <div class="form-header">
             <button type="button" class="btn-dashboard" onclick="regresarAlDashboard()">
